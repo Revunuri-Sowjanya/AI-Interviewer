@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -86,8 +87,15 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="AI Interviewer", version="1.0", lifespan=lifespan)
-allowed_origins = {"http://localhost:5173", "http://127.0.0.1:5173"}
+
+# CORS configuration: allow local development and deployed Vercel frontend
+allowed_origins = {
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://ai-interviewer-phi-flax.vercel.app",
+}
 allowed_origins.add(settings.frontend_base_url.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=sorted(allowed_origins),
